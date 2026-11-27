@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAAR 2027 — Quem está habilitado</title>
+<meta name="description" content="Municípios habilitados e não habilitados à complementação-VAAR 2027 do Fundeb (Portaria FNDE nº 1.068/2026), com segmentação comercial.">
+<style>
+:root {
+  --color-fg: #1d1c19; --color-fg-muted: #6b6860; --color-bg: #faf9f6; --color-panel: #ffffff; --color-border-line: #e6e3da;
+  --color-ok: #16865a; --color-bad: #d1453b; --color-warn: #b97800;
+  --c1: #3f6fd8; --c2: #e2604e; --c3: #8b5cf6;
+  --font-anthropic-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: 13px; --cds-font-size-body: 15px; --cds-font-size-heading: 18px; --cds-font-size-title: 28px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 20px; --cds-gap-xl: 32px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 32px;
+  --cds-radius: 8px; --cds-dur-slow: 400ms; --cds-ease-out: cubic-bezier(.2,.8,.2,1);
+  --cds-chart-muted: #c7c3b8; --cds-chart-grid: #efede6; --cds-text-secondary: #6b6860;
+  --cds-surface-popover: #ffffff; --cds-border: #e6e3da; --cds-shadow-popover: 0 8px 24px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #eceae4; --color-fg-muted: #a19e95; --color-bg: #161614; --color-panel: #1f1f1c; --color-border-line: #34332e;
+    --color-ok: #4cc28a; --color-bad: #f07b6c; --color-warn: #e8b04a; --c1: #6f9ef0; --c2: #f08070;
+    --cds-chart-muted: #4a4842; --cds-chart-grid: #2a2926; --cds-text-secondary: #a19e95;
+    --cds-surface-popover: #2a2926; --cds-border: #3d3b35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 56px; }
+.dash-select { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background-color: var(--color-panel); border: 1px solid var(--color-border-line); padding: 7px 12px; }
+.dash-skeleton { color: transparent !important; background: var(--cds-chart-grid); border-radius: 6px; }
+footer { margin-top: 28px; font-size: 12px; color: var(--color-fg-muted); }
+</style>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+<div class="vr">
+  <header class="vr-hero" id="topo">
+    <span class="vr-eyebrow"><i></i>Fundeb · Complementação-VAAR 2027</span>
+    <h1 class="vr-title">Quem está habilitado ao VAAR 2027</h1>
+    <p class="vr-take" id="resumo">No filtro atual, <b class="vr-hl-ok dash-skeleton" data-draw="t-hab">—</b> de <b class="dash-skeleton" data-draw="t-total">—</b> entes estão habilitados. Dos <b class="vr-hl-bad dash-skeleton" data-draw="t-nao">—</b> não habilitados, <b class="vr-hl-bad dash-skeleton" data-draw="t-saeb">—</b> falharam em condicionalidade medida pelo Saeb (II ou III) ou não evoluíram nos indicadores.</p>
+    <div class="vr-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="f-busca" type="search" placeholder="Buscar município ou código IBGE — ex.: Manaus" autocomplete="off" aria-label="Buscar município">
+    </div>
+    <p class="vr-src">Fonte: Portaria FNDE nº 1.068, de 25/11/2026 · DOU nº 223, 27/11/2026, Seção 1, p. 24–161 · resultado do Inep e da SEB/MEC</p>
+  </header>
+
+  <nav class="vr-bar" id="filtros" aria-label="Filtros">
+    <div class="vr-seg" role="group" aria-label="Situação">
+      <button type="button" data-k="situacao" data-v="">Todos</button>
+      <button type="button" data-k="situacao" data-v="Habilitado">Habilitados</button>
+      <button type="button" data-k="situacao" data-v="Não habilitado">Não habilitados</button>
+    </div>
+    <div class="vr-seg" role="group" aria-label="Tipo de ente">
+      <button type="button" data-k="tipo" data-v="Município">Municípios</button>
+      <button type="button" data-k="tipo" data-v="Estado">Estados e DF</button>
+      <button type="button" data-k="tipo" data-v="">Todos</button>
+    </div>
+    <select class="dash-select" id="f-uf" aria-label="UF">
+      <option value="">Todas as UFs</option>
+      <option>AC</option><option>AL</option><option>AM</option><option>AP</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option>
+    </select>
+    <button class="vr-ghost" id="f-limpar" type="button">Limpar filtros ✕</button>
+  </nav>
+
+  <section id="indicadores" class="vr-kpis" aria-label="Indicadores">
+    <div class="vr-card vr-kpi"><h3><span class="vr-dot mut"></span>Entes no filtro</h3><span class="vr-num dash-skeleton" data-draw="k-total">—</span><p class="vr-note">de 5.596 listados na portaria</p></div>
+    <div class="vr-card vr-kpi"><h3><span class="vr-dot ok"></span>Habilitados</h3><span class="vr-num dash-skeleton" data-draw="k-hab">—</span><div class="vr-track"><i class="vr-fill ok" data-draw="bar-hab"></i></div><p class="vr-note"><span data-draw="k-pcthab">—</span> recebem a complementação</p></div>
+    <div class="vr-card vr-kpi"><h3><span class="vr-dot bad"></span>Não habilitados</h3><span class="vr-num dash-skeleton" data-draw="k-nao">—</span><div class="vr-track"><i class="vr-fill bad" data-draw="bar-nao"></i></div><p class="vr-note"><span data-draw="k-pct">—</span> do filtro ficam sem o recurso</p></div>
+    <div class="vr-card vr-kpi"><h3><span class="vr-dot bad"></span>Oportunidade Saeb</h3><span class="vr-num dash-skeleton" data-draw="k-saeb">—</span><p class="vr-note">não habilitados pela cond. II, III ou sem evolução nos indicadores</p></div>
+  </section>
+
+  <section id="segmentos" aria-label="Segmentos comerciais">
+    <div class="vr-h2row"><h2 class="vr-h2">Segmentos comerciais</h2><span class="vr-note">Clique num segmento para filtrar a página</span></div>
+    <div class="vr-segs">
+      <button type="button" class="vr-segcard bad" data-seg="Não habilitado – Saeb (II/III)"><span class="vr-segtag">Prioridade</span><span class="vr-segname">Não habilitado – Saeb</span><span class="vr-segrow"><span class="vr-segnum" data-draw="seg-n" data-seg="Não habilitado – Saeb (II/III)">—</span><span class="vr-segpct" data-draw="seg-p" data-seg="Não habilitado – Saeb (II/III)">—</span></span><span class="vr-note">Falhou na participação no Saeb (II), na redução das desigualdades (III) ou não evoluiu.</span><span class="vr-segcta">Ver municípios →</span></button>
+      <button type="button" class="vr-segcard warn" data-seg="Habilitado – sem evolução em aprendizagem"><span class="vr-segtag">Em risco</span><span class="vr-segname">Habilitado sem evolução em aprendizagem</span><span class="vr-segrow"><span class="vr-segnum" data-draw="seg-n" data-seg="Habilitado – sem evolução em aprendizagem">—</span><span class="vr-segpct" data-draw="seg-p" data-seg="Habilitado – sem evolução em aprendizagem">—</span></span><span class="vr-note">Tem o recurso, mas evoluiu só no atendimento. Precisa melhorar a aprendizagem.</span><span class="vr-segcta">Ver municípios →</span></button>
+      <button type="button" class="vr-segcard mut" data-seg="Não habilitado – gestão (I/V)"><span class="vr-segtag">Gestão</span><span class="vr-segname">Não habilitado – gestão</span><span class="vr-segrow"><span class="vr-segnum" data-draw="seg-n" data-seg="Não habilitado – gestão (I/V)">—</span><span class="vr-segpct" data-draw="seg-p" data-seg="Não habilitado – gestão (I/V)">—</span></span><span class="vr-note">Falhou só na escolha técnica de diretores (I) ou no currículo BNCC (V).</span><span class="vr-segcta">Ver municípios →</span></button>
+      <button type="button" class="vr-segcard ok" data-seg="Habilitado – evoluiu em aprendizagem"><span class="vr-segtag">Com recurso</span><span class="vr-segname">Habilitado com evolução em aprendizagem</span><span class="vr-segrow"><span class="vr-segnum" data-draw="seg-n" data-seg="Habilitado – evoluiu em aprendizagem">—</span><span class="vr-segpct" data-draw="seg-p" data-seg="Habilitado – evoluiu em aprendizagem">—</span></span><span class="vr-note">Recebe o VAAR e pode investir para manter os resultados.</span><span class="vr-segcta">Ver municípios →</span></button>
+    </div>
+  </section>
+
+  <div class="vr-grid2">
+    <section class="vr-card" id="sec-uf">
+      <div class="vr-h2row"><h2 class="vr-h2">Situação por UF</h2><div class="vr-legend"><span><i class="vr-sw" data-draw="sw-hab"></i>Habilitados</span><span><i class="vr-sw" data-draw="sw-nao"></i>Não habilitados</span></div></div>
+      <p class="vr-note">Ordenado pela parcela de não habilitados (% à direita). Clique numa barra para filtrar a UF.</p>
+      <div class="vr-chart" data-draw="chart-uf"></div>
+    </section>
+    <section class="vr-card" id="sec-motivo">
+      <div class="vr-h2row"><h2 class="vr-h2">Por que não foram habilitados</h2></div>
+      <p class="vr-note">Condicionalidades não cumpridas pelos não habilitados do filtro. Um ente pode falhar em mais de uma.</p>
+      <div class="vr-chart" data-draw="chart-motivo"></div>
+    </section>
+  </div>
+
+  <section class="vr-card vr-tablecard" id="sec-lista">
+    <div class="vr-tablehead">
+      <div class="vr-h2row"><h2 class="vr-h2">Lista de entes</h2><span class="vr-note" data-draw="tabela-info">—</span></div>
+      <p class="vr-note">Clique no título de uma coluna para ordenar. Passe o mouse numa linha para ler a justificativa oficial.</p>
+    </div>
+    <div class="vr-tablewrap">
+      <table class="vr-table">
+        <thead><tr>
+          <th data-sort="uf">UF</th>
+          <th data-sort="ente">Ente</th>
+          <th data-sort="situacao">Situação</th>
+          <th data-sort="segmento">Segmento</th>
+          <th data-sort="cond_nao_cumpridas">Cond. não cumpridas</th>
+          <th data-sort="evolucao">Evolução</th>
+          <th data-sort="codigo_ibge">IBGE</th>
+          <th data-sort="pagina_dou">Pág. DOU</th>
+        </tr></thead>
+        <tbody data-draw="tabela"></tbody>
+      </table>
+    </div>
+    <div class="vr-tablefoot">
+      <button class="vr-btn" id="csv" type="button">Baixar CSV do filtro</button>
+      <button class="vr-btn" id="mais" type="button">Mostrar mais 200</button>
+    </div>
+  </section>
+
+  <details class="vr-details" id="notas">
+    <summary>As 5 condicionalidades do VAAR, os segmentos e os valores em R$</summary>
+    <p>Para receber a complementação-VAAR (EC nº 108/2020; Lei nº 14.113/2020, art. 14), a rede precisa cumprir cumulativamente as cinco condicionalidades de gestão e apresentar evolução em pelo menos um indicador de atendimento ou de aprendizagem com redução das desigualdades.</p>
+    <ol>
+      <li><b>I — Provimento técnico de gestores escolares:</b> diretores escolhidos por critérios técnicos de mérito e desempenho, comprovado no Simec (legislação, editais, nomeações).</li>
+      <li><b>II — Participação mínima no Saeb:</b> pelo menos 80% dos estudantes da rede nos exames nacionais; apurado pelo Inep.</li>
+      <li><b>III — Redução das desigualdades educacionais:</b> diminuição das desigualdades de aprendizagem entre grupos socioeconômicos e raciais nas avaliações nacionais; apurado pelo Inep.</li>
+      <li><b>IV — Regime de colaboração e ICMS Educacional:</b> lei estadual que distribui parte da cota-parte do ICMS por indicadores de aprendizagem e equidade; comprovado pelo estado.</li>
+      <li><b>V — Referenciais curriculares alinhados à BNCC:</b> currículo aprovado pelo sistema de ensino, incluindo Computação na Educação Básica.</li>
+    </ol>
+    <p><b>Segmentos comerciais</b> (classificação deste painel, a partir da justificativa da portaria):</p>
+    <ul>
+      <li><b>Não habilitado – Saeb (II/III):</b> não cumpriu a condicionalidade II e/ou III, ou cumpriu as cinco mas não evoluiu nos indicadores. São os alvos diretos de soluções de avaliação e recomposição da aprendizagem padrão Saeb.</li>
+      <li><b>Não habilitado – gestão (I/V):</b> falhou só em seleção de diretores e/ou currículo BNCC. Precisam de apoio de gestão, não de avaliação.</li>
+      <li><b>Habilitado – sem evolução em aprendizagem:</b> habilitado só pela evolução no atendimento. Têm o recurso e correm risco no próximo ciclo se a aprendizagem não melhorar.</li>
+      <li><b>Habilitado – evoluiu em aprendizagem:</b> habilitado com evolução na aprendizagem; podem usar o recurso do VAAR para manter os resultados.</li>
+    </ul>
+    <p><b>Valores em R$:</b> a Portaria nº 1.068/2026 traz só o resultado da habilitação, sem valores. Os valores por ente da complementação-VAAR 2027 saem na portaria interministerial MEC/MF de estimativas do Fundeb, normalmente publicada no fim de dezembro.</p>
+  </details>
+</div>
+<footer>Dados extraídos do Anexo Único da Portaria FNDE nº 1.068/2026 (DOU de 27/11/2026). Segmentação comercial derivada da justificativa oficial de cada ente.</footer>
+</div>
+<script src="d3.min.js"></script>
+<script src="dash.js"></script>
+<script src="app.js"></script>
+<script>dash._start();</script>
+</body>
+</html>
