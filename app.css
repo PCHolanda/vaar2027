@@ -19,7 +19,9 @@
 .vr-seg button { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
 .vr-seg button:hover { color: var(--color-fg); }
 .vr-seg button[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); box-shadow: 0 1px 3px color-mix(in srgb, var(--color-fg) 14%, transparent); }
-.vr-bar .dash-select { border-radius: 999px; min-width: 140px; }
+.vr-bar .dash-select { border-radius: 999px; min-width: 170px; max-width: 100%; }
+.vr-bar #f-cidade { min-width: 220px; }
+.vr-bar #f-cidade:disabled { opacity: .6; cursor: not-allowed; }
 .vr-ghost { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); background: transparent; border: 0; padding: 6px 10px; cursor: pointer; margin-left: auto; border-radius: 999px; }
 .vr-ghost:hover { color: var(--color-fg); background: var(--vr-mut-soft); }
 .vr-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }

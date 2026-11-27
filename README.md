@@ -4,10 +4,10 @@ Painel estático com o resultado da **complementação-VAAR 2027 do Fundeb**, co
 **Portaria FNDE nº 1.068, de 25/11/2026** (DOU nº 223, 27/11/2026, Seção 1, p. 24–161).
 
 - 5.596 entes (5.569 municípios, 26 estados e o DF), habilitados ou não
-- Filtros por município/código IBGE, UF, situação, tipo de ente e segmento comercial
+- Filtro por estado (com nome) e lista das cidades do estado escolhido, busca por município/código IBGE, situação, tipo de ente e segmento comercial
 - Gráficos por UF e por condicionalidade não cumprida
 - Lista ordenável com exportação em CSV
-- Filtros ficam na URL (ex.: `?uf=AM&situacao=Não habilitado`)
+- Filtros ficam na URL (ex.: `?uf=AM&cidade=1302603`)
 
 ## Estrutura
 | Arquivo | Conteúdo |

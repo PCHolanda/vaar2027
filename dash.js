@@ -1,6 +1,6 @@
 // Mini-runtime: filtros, cálculos e desenhos do painel VAAR 2027 (sem dependências além do d3)
 (function () {
-  const DEFAULTS = { uf: '', situacao: '', segmento: '', busca: '', tipo: 'Município' };
+  const DEFAULTS = { uf: '', cidade: '', situacao: '', segmento: '', busca: '', tipo: 'Município' };
   const sources = { vaar2027: { status: 'loading', data: [] } };
   const calcs = {}, cache = {}, draws = [], onDatas = [];
   let params = { ...DEFAULTS };

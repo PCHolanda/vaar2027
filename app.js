@@ -8,7 +8,7 @@ let limite = 200, sortBy = { col: 'ente', dir: 1 };
 // ---------- cálculos ----------
 const match = (p, r, skip = {}) => {
   const q = norm(p.busca);
-  return (skip.uf || !p.uf || r.uf === p.uf) && (!p.situacao || r.situacao === p.situacao) &&
+  return (skip.uf || !p.uf || r.uf === p.uf) && (!p.cidade || r.codigo_ibge === p.cidade) && (!p.situacao || r.situacao === p.situacao) &&
     (skip.segmento || !p.segmento || r.segmento === p.segmento) && (!p.tipo || r.tipo === p.tipo) &&
     (!q || norm(r.ente).includes(q) || String(r.codigo_ibge).startsWith(q));
 };
@@ -53,13 +53,28 @@ dash.calc('por_motivo', {
   }
 });
 
+dash.calc('cidades_uf', {
+  inputs: ['vaar2027'],
+  fn: (entes) => {
+    const p = dash.params(); if (!p.uf) return [];
+    return entes.filter((r) => r.uf === p.uf && r.tipo === 'Município').sort((a, b) => a.ente.localeCompare(b.ente, 'pt-BR'));
+  }
+});
+
 // ---------- controles ----------
 document.querySelectorAll('.vr-seg button[data-k]').forEach((b) => b.addEventListener('click', () => { limite = 200; dash.setParams({ [b.dataset.k]: b.dataset.v }); }));
 document.querySelectorAll('.vr-segcard[data-seg]').forEach((c) => c.addEventListener('click', () => {
   limite = 200; dash.setParams({ segmento: dash.params().segmento === c.dataset.seg ? '' : c.dataset.seg });
 }));
 const ufSel = document.getElementById('f-uf'), busca = document.getElementById('f-busca');
-ufSel.addEventListener('change', () => { limite = 200; dash.setParams({ uf: ufSel.value }); });
+ufSel.addEventListener('change', () => { limite = 200; dash.setParams({ uf: ufSel.value, cidade: '' }); });
+dash.draw('cidades', (sel) => {
+  const d = dash.data('cidades_uf'), p = dash.params(), lista = d.status === 'ok' ? d.data : [];
+  const primeira = !p.uf ? 'Escolha um estado para ver as cidades' : d.status === 'ok' ? `Todas as cidades (${fmt(lista.length)})` : 'Carregando cidades…';
+  sel.replaceChildren(new Option(primeira, ''), ...lista.map((r) => new Option(r.ente + (r.situacao === 'Habilitado' ? '' : ' • não habilitado'), r.codigo_ibge)));
+  sel.disabled = !p.uf; sel.value = p.cidade || '';
+  sel.onchange = () => { limite = 200; dash.setParams({ cidade: sel.value }); };
+});
 let tmr; busca.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { limite = 200; dash.setParams({ busca: busca.value.trim() }); }, 220); });
 document.getElementById('f-limpar').addEventListener('click', () => { limite = 200; dash.resetParams(); });
 document.getElementById('mais').addEventListener('click', () => { limite += 200; dash.draw('tabela'); dash.draw('tabela-info');
@@ -126,7 +141,7 @@ dash.draw('chart-uf', (el) => {
   const x = d3.scaleLinear().domain([0, 1]).range([left, W - right]);
   const g = svg.selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * (bh + gap)})`)
     .style('cursor', 'pointer').style('opacity', (r) => (sel && r.uf !== sel ? 0.3 : 1))
-    .on('click', (e, r) => { limite = 200; dash.setParams({ uf: sel === r.uf ? '' : r.uf }); });
+    .on('click', (e, r) => { limite = 200; dash.setParams({ uf: sel === r.uf ? '' : r.uf, cidade: '' }); });
   g.append('rect').attr('y', -gap / 2).attr('width', W).attr('height', bh + gap).style('fill', 'transparent');
   g.append('text').attr('y', bh / 2).attr('dy', '0.35em').attr('class', 'vr-lbl').text((r) => r.uf);
   g.append('rect').attr('x', x(0)).attr('height', bh).attr('rx', 4).attr('width', x(1) - x(0)).style('fill', dash.colors[1]);
